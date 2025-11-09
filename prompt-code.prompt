@@ -1,0 +1,74 @@
+Crie um projeto NestJS aplicando Arquitetura Hexagonal + Clean Architecture conforme o prompt abaixo  Gere o código da estrutura inicial e explique a relação entre as camadas.
+
+Objetivo:
+Gere a estrutura completa de um projeto NestJS aplicando Arquitetura Hexagonal (Ports & Adapters) combinada com Clean Architecture, considerando boas práticas de escalabilidade, testabilidade e baixo acoplamento.
+
+Instruções detalhadas:
+
+O desenvolvedor é especialista em NestJS e arquitetura limpa.
+
+O projeto deve ser estruturado de forma modular, com camadas bem definidas e injeção de dependência clara.
+
+Use TypeScript, ESLint, Prettier, e siga convenções idiomáticas NestJS.
+
+Gere a estrutura de pastas completa, explicando cada camada e responsabilidade.
+
+Utilize DDD (Domain-Driven Design) como apoio para nomear e separar contextos.
+
+Estruture conforme o modelo:
+
+domain/ → entidades, agregados, value objects, interfaces (ports)
+
+application/ → casos de uso (use cases/interactors), DTOs, services (regras de negócio puras)
+
+infrastructure/ → adapters (repositories, controllers, mappers, datasources, providers)
+
+shared/ → módulos utilitários (ex: config, logger, interceptors, middlewares, exceptions)
+
+A camada domain não deve depender de NestJS nem de frameworks.
+
+A camada application depende apenas de domain.
+
+A camada infrastructure conecta as duas anteriores e usa NestJS decorators.
+
+Mostre como ficaria a injeção de dependência (DI) entre as camadas.
+
+Inclua exemplo mínimo funcional de um módulo (por exemplo, User):
+
+UserEntity
+
+UserRepositoryPort
+
+CreateUserUseCase
+
+UserController
+
+UserRepositoryAdapter
+
+Adicione testes unitários e de integração como pastas separadas (ex: __tests__/unit, __tests__/integration).
+
+Explique como adicionar um novo caso de uso e novo adapter seguindo o padrão.
+
+Gere um README.md inicial descrevendo as decisões de arquitetura, camadas e convenções.
+
+Extras (opcional):
+
+Suporte para Prisma (via adapter).
+
+Suporte a MongoDB (via adapter).
+
+Suporte a Swagger, ConfigModule, ValidationPipe e Class-Transformer.
+
+Demonstre como implementar um Event Bus (ex: Domain Events).
+
+Mostrar exemplo de Dependency Injection via @Inject nas camadas externas.
+
+Saída esperada:
+
+Estrutura de diretórios completa
+
+Códigos exemplo mínimos (por camada)
+
+Instruções de expansão
+
+README explicativo
